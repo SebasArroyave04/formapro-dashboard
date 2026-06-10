@@ -153,7 +153,7 @@ export default function Dashboard() {
               <YAxis stroke="#9ca3af" tick={{ fontSize: 11 }} />
               <Tooltip
                 contentStyle={{ backgroundColor: '#1f2937', border: 'none', borderRadius: 8 }}
-                formatter={(value: number, name: string) => [formatCurrency(value, name), name]}
+                formatter={(value, name) => [formatCurrency(Number(value ?? 0), String(name)), String(name)]}
               />
               {monedasConDatos.map((m, i) => (
                 <Bar
