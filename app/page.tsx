@@ -42,10 +42,9 @@ export default function Dashboard() {
       .from('pagos')
       .select('*')
       .then(({ data, error }) => {
-        if (error) setError(error.message)
-        else if (data) setPagos(data)
-      })
-      .finally(() => setLoading(false))
+      if (error) setError(error.message)
+      else if (data) setPagos(data)
+      setLoading(false)})
   }, [])
 
   const completed = pagos.filter(p => p.estado === 'completed')
